@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糖猫网吧 · 好评</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#fff8f1,#ffe0c8);min-height:100vh;color:#33281f;-webkit-text-size-adjust:100%}.page{max-width:430px;margin:0 auto;padding:20px 16px 34px}.hd{display:flex;gap:14px;align-items:center;padding:8px 0 20px}.logo-ph{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#ff6d3b,#ffa04d);color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;background-size:cover;background-position:center;box-shadow:0 6px 18px rgba(255,109,59,.30)}.hd-t h1{font-size:22px}.hd-t p{color:#967f6f;font-size:13px}.lcard{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 8px 30px rgba(196,120,60,.10)}.lcard-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ltag{color:#ff6d3b;font-weight:800;font-size:14px}.lmut{color:#967f6f;font-size:12px}#rv{width:100%;min-height:150px;border:none;outline:none;resize:vertical;font-size:15px;line-height:1.9;background:transparent;font-family:inherit;color:#33281f}.copy{display:block;width:100%;margin-top:16px;padding:16px;border:none;border-radius:999px;background:linear-gradient(135deg,#ff6d3b,#ffa04d);color:#fff;font-size:17px;font-weight:700;box-shadow:0 8px 20px rgba(255,109,59,.35);cursor:pointer;font-family:inherit;transition:all .2s}.copy.ok{background:linear-gradient(135deg,#2fb344,#4ccf63);box-shadow:0 8px 20px rgba(47,179,68,.30)}.steps{display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}.steps span{font-size:12px;color:#c2571b;background:#fffcf8;border:1px solid #f0d6be;border-radius:999px;padding:5px 12px}.sec{font-size:15px;margin:22px 0 10px}.plat{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:13px 16px;margin-bottom:12px;box-shadow:0 8px 30px rgba(196,120,60,.10);cursor:pointer;transition:transform .1s}.plat:active{transform:scale(.985)}.p-ic{width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}.p-n{font-size:16px;font-weight:700}.p-d{font-size:12px;color:#967f6f}.p-arrow{margin-left:auto;color:#967f6f;font-size:18px}.tip{text-align:center;color:#967f6f;font-size:12px;margin-top:8px}.legal{text-align:center;color:#b0947c;font-size:12px;margin-top:22px}</style>
+</head>
+<body>
+<div class="page">
+<header class="hd">
+<div class="logo-ph" id="logo">糖</div>
+<div class="hd-t"><h1>糖猫网吧</h1><p>您的专属好评已备好</p></div>
+</header>
+<section class="lcard">
+<div class="lcard-hd"><span class="ltag">好评文案</span><span class="lmut">可长按修改</span></div>
+<textarea id="rv"></textarea>
+</section>
+<button id="cp" class="copy">① 一键复制好评文案</button>
+<div class="steps"><span>① 复制文案</span><span>② 打开App</span><span>③ 粘贴发布</span></div>
+<h2 class="sec">选择平台 · 点按钮直接调起 App</h2>
+<div class="plat" data-scheme="dianping://" data-web="https://www.dianping.com"><span class="p-ic" style="background:#ff6633">大</span><span><span class="p-n">大众点评</span><br><span class="p-d">写评价 · 打开后搜索本店</span></span><span class="p-arrow">&#8250;</span></div>
+<div class="plat" data-scheme="imeituan://" data-web="https://www.meituan.com"><span class="p-ic" style="background:#faad14">美</span><span><span class="p-n">美团</span><br><span class="p-d">写评价 · 打开后搜索本店</span></span><span class="p-arrow">&#8250;</span></div>
+<div class="plat" data-scheme="snssdk1128://" data-web="https://www.douyin.com"><span class="p-ic" style="background:#161823">抖</span><span><span class="p-n">抖音</span><br><span class="p-d">发布视频 / 评价 · 搜索本店</span></span><span class="p-arrow">&#8250;</span></div>
+<p class="tip">打不开 App？复制文案后手动打开也能粘贴发布</p>
+<p class="legal">文案由门店提前准备 · 仅供真实到店的顾客参考</p>
+</div>
+<script>
+(function(){
+function d64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s);var a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new TextDecoder().decode(a);}
+function params(){var h=location.hash.replace(/^#/,"");var o={};h.split("&").forEach(function(kv){var i=kv.indexOf("=");if(i>0)o[kv.slice(0,i)]=kv.slice(i+1);});return o;}
+var p=params();var rv=document.getElementById("rv");
+if(p.r){try{rv.value=d64(p.r);}catch(e){rv.value="";}}
+else{rv.value="请通过门店台卡上的二维码打开本页面";rv.setAttribute("readonly","readonly");}
+var cp=document.getElementById("cp");
+function legacy(t){var ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0;top:0;left:0";document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}ta.remove();return ok;}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t).then(function(){return true;}).catch(function(){return legacy(t);});}return Promise.resolve(legacy(t));}
+cp.addEventListener("click",function(){copyText(rv.value).then(function(ok){if(ok){cp.classList.add("ok");cp.textContent="\u2705 已复制，去发布吧";}else{cp.textContent="复制失败，请长按文字手动复制";}});});
+function openApp(scheme,web){var t=Date.now();var timer=setTimeout(function(){if(!document.hidden){location.href=web;}},1100);window.addEventListener("pagehide",function(){clearTimeout(timer);},{once:true});location.href=scheme;}
+[].forEach.call(document.querySelectorAll(".plat"),function(el){el.addEventListener("click",function(){openApp(el.getAttribute("data-scheme"),el.getAttribute("data-web"));});});
+})();
+</script>
+</body>
+</html>
